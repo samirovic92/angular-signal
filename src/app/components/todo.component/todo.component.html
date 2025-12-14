@@ -1,0 +1,28 @@
+<div class="container my-3">
+  <h5 class="mb-3">Todos</h5>
+
+  @if (todos().length === 0) {
+    <div class="text-muted">No todos yet.</div>
+  } @else {
+    <div class="row g-3">
+      @for (todo of todos(); track todo.id) {
+        <div class="col-12 col-md-4">
+          <div class="card h-100 todo-card">
+            <div class="card-body">
+              <h6 class="card-title">{{ todo.title || ('#' + todo.id) }}</h6>
+              <p class="card-text mb-1"><strong>ID:</strong> {{ todo.id }}</p>
+              <p class="card-text mb-2"><strong>Status:</strong>
+                <span [class.text-success]="todo.completed" [class.text-warning]="!todo.completed">
+              {{ todo.completed ? 'Completed' : 'Pending' }}
+            </span>
+              </p>
+              <div class="mt-auto d-flex justify-content-end">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
