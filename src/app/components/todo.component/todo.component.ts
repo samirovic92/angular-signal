@@ -1,4 +1,4 @@
-import {Component, input} from '@angular/core';
+import {Component, input, output} from '@angular/core';
 import {Todo} from '../../models/Todo';
 
 @Component({
@@ -8,4 +8,13 @@ import {Todo} from '../../models/Todo';
 })
 export class TodoComponent {
   todos = input.required<Todo[]>();
+  todoDeleted = output<number>();
+  todoCompleted = output<number>();
+
+  deleteTodo(todoId: number) {
+    this.todoDeleted.emit(todoId);
+  }
+  completeTodo(todoId: number) {
+    this.todoCompleted.emit(todoId);
+  }
 }

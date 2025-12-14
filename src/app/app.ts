@@ -1,4 +1,4 @@
-import {Component, computed, effect, inject, model, Signal, signal} from '@angular/core';
+import {Component, computed, effect, inject, signal, WritableSignal} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 import {TodoComponent} from './components/todo.component/todo.component';
 import {TodoService} from './services/todo.service';
@@ -13,13 +13,21 @@ import {Todo} from './models/Todo';
 export class App {
   todoService: TodoService = inject(TodoService);
 
-  todos: Signal<Todo[]>;
+  todos: WritableSignal<Todo[]> = signal([]);
   greeting = signal('Hello');
   name = signal('World !!');
   title = computed(() => this.greeting() + ' ' + this.name());
 
   constructor() {
-    effect(() => console.log('the list of todos has changed : ' + this.todos()));
-    this.todos = this.todoService.getTodos();
+    const list = this.todoService.getTodos();
+    effect(() => this.todos.set(list()));
+    effect(() => console.log('the title has changed : ' + this.title()));
+  }
+
+  deleteTodo(todoId: number) {
+    this.todos.update(list => list.filter(todo => todo.id !== todoId));
+  }
+  completeTodo(todoId: number) {
+    this.todos.update(list => list.map(todo => todo.id === todoId ? {...todo, completed: true} : todo));
   }
 }
