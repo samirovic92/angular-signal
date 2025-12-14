@@ -5,7 +5,8 @@
         <h1 class="m-0">{{ title() }} 🎉</h1>
         <button class="btn btn-primary" (click)="greeting.set('Bonjour')">Update language</button>
       </div>
-      <app-todo [todos]="todos()"
+      <app-todo [todos]="store.todos()"
+                [uncompletedTodosCount]="store.unCompletedTodosCount()"
                 (todoDeleted)="deleteTodo($event)"
                 (todoCompleted)="completeTodo($event)"></app-todo>
     </div>

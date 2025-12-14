@@ -1,8 +1,7 @@
-import {Component, computed, effect, inject, signal, WritableSignal} from '@angular/core';
+import {Component, computed, effect, inject, signal} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
-import {TodoComponent} from './components/todo.component/todo.component';
-import {TodoService} from './services/todo.service';
-import {Todo} from './models/Todo';
+import {TodoComponent} from './components/todo/todo.component';
+import {TodoStore} from './store/todo.store';
 
 @Component({
   selector: 'app-root',
@@ -11,23 +10,21 @@ import {Todo} from './models/Todo';
   imports: [RouterOutlet, TodoComponent],
 })
 export class App {
-  todoService: TodoService = inject(TodoService);
+  store = inject(TodoStore);
 
-  todos: WritableSignal<Todo[]> = signal([]);
   greeting = signal('Hello');
   name = signal('World !!');
   title = computed(() => this.greeting() + ' ' + this.name());
 
   constructor() {
-    const list = this.todoService.getTodos();
-    effect(() => this.todos.set(list()));
+    this.store.loadTodos();
     effect(() => console.log('the title has changed : ' + this.title()));
   }
 
   deleteTodo(todoId: number) {
-    this.todos.update(list => list.filter(todo => todo.id !== todoId));
+    this.store.deleteTodo(todoId);
   }
   completeTodo(todoId: number) {
-    this.todos.update(list => list.map(todo => todo.id === todoId ? {...todo, completed: true} : todo));
+    this.store.completeTodo(todoId);
   }
 }

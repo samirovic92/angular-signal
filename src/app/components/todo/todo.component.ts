@@ -8,6 +8,7 @@ import {Todo} from '../../models/Todo';
 })
 export class TodoComponent {
   todos = input.required<Todo[]>();
+  uncompletedTodosCount = input.required<number>();
   todoDeleted = output<number>();
   todoCompleted = output<number>();
 
@@ -17,4 +18,5 @@ export class TodoComponent {
   completeTodo(todoId: number) {
     this.todoCompleted.emit(todoId);
   }
+
 }

@@ -5,6 +5,7 @@
     <div class="text-muted">No todos yet.</div>
   } @else {
     <div class="row g-3">
+      <h2>Uncompleted Todos: {{ uncompletedTodosCount() }}</h2>
       @for (todo of todos(); track todo.id) {
         <div class="col-12 col-md-4">
           <div class="card h-100 todo-card">
