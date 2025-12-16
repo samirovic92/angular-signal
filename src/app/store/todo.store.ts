@@ -1,5 +1,5 @@
 import {Todo} from '../models/Todo';
-import {patchState, signalStore, withComputed, withMethods, withState} from '@ngrx/signals';
+import {patchState, signalStore, withComputed, withHooks, withMethods, withState} from '@ngrx/signals';
 import {computed, inject} from '@angular/core';
 import {TodoService} from '../services/todo.service';
 import {lastValueFrom} from 'rxjs';
@@ -46,5 +46,10 @@ export const TodoStore = signalStore(
        return state.todos().filter(todo => !todo.completed).length;
      })
     })
-  )
+  ),
+  withHooks({
+    onInit(store) {
+      store.loadTodos();
+    }
+  })
 )

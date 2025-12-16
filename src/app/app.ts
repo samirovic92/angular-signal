@@ -17,7 +17,6 @@ export class App {
   title = computed(() => this.greeting() + ' ' + this.name());
 
   constructor() {
-    this.store.loadTodos();
     effect(() => console.log('the title has changed : ' + this.title()));
   }
 
